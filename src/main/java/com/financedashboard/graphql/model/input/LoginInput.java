@@ -1,0 +1,9 @@
+package com.financedashboard.graphql.model.input;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginInput(
+        @Email @NotBlank String email,
+        @NotBlank String password) {
+}

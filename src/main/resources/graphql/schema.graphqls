@@ -1,0 +1,134 @@
+type Query {
+  me: User!
+  users: [User!]!
+  records(filter: RecordFilterInput): RecordConnection!
+  record(id: ID!): Record
+  dashboardSummary: DashboardSummary!
+}
+
+type Mutation {
+  login(input: LoginInput!): AuthPayload!
+  registerUser(input: RegisterInput!): AuthPayload!
+  createRecord(input: CreateRecordInput!): Record!
+  updateRecord(id: ID!, input: UpdateRecordInput!): Record!
+  deleteRecord(id: ID!): Boolean!
+}
+
+type AuthPayload {
+  token: String!
+  user: User!
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  role: String!
+  status: String!
+  createdAt: String!
+}
+
+type Record {
+  id: ID!
+  amount: BigDecimal!
+  type: String!
+  category: String!
+  date: String!
+  notes: String
+  deleted: Boolean!
+  createdAt: String!
+  updatedAt: String!
+  createdById: ID!
+  createdByName: String!
+}
+
+type RecordConnection {
+  items: [Record!]!
+  totalElements: Long!
+  totalPages: Int!
+  page: Int!
+  size: Int!
+  hasNext: Boolean!
+  hasPrevious: Boolean!
+}
+
+type DashboardSummary {
+  totalIncome: BigDecimal!
+  totalExpenses: BigDecimal!
+  netBalance: BigDecimal!
+  recordCount: Long!
+  categoryTotals: [CategoryTotal!]!
+  monthlyTrends: [TrendPoint!]!
+  recentActivity: [Record!]!
+}
+
+type CategoryTotal {
+  key: String!
+  amount: BigDecimal!
+}
+
+type TrendPoint {
+  period: String!
+  netAmount: BigDecimal!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input RegisterInput {
+  name: String!
+  email: String!
+  password: String!
+  role: Role
+  status: UserStatus
+}
+
+input RecordFilterInput {
+  type: RecordType
+  category: String
+  search: String
+  fromDate: String
+  toDate: String
+  minAmount: BigDecimal
+  maxAmount: BigDecimal
+  includeDeleted: Boolean
+  page: Int
+  size: Int
+}
+
+input CreateRecordInput {
+  amount: BigDecimal!
+  type: RecordType!
+  category: String!
+  date: String!
+  notes: String
+}
+
+input UpdateRecordInput {
+  amount: BigDecimal
+  type: RecordType
+  category: String
+  date: String
+  notes: String
+}
+
+enum Role {
+  VIEWER
+  ANALYST
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum RecordType {
+  INCOME
+  EXPENSE
+}
+
+scalar BigDecimal
+scalar Long
